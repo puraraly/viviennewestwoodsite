@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vivienne Westwood — Хроника бунта</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#f5f0eb">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:Georgia,serif;
+  background:#f5f0eb;
+  color:#1a1a1a;
+  transition:transform .8s cubic-bezier(.68,-.55,.27,1.55);
+  transform-origin:center center;
+  overflow-x:hidden;
+}
+body.upside-down{transform:rotate(180deg)}
+
+.section{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:60px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  border-bottom:2px solid rgba(0,0,0,.05);
+}
+.content{max-width:900px;width:100%;position:relative;z-index:2}
+
+.section::before,.section::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0
+}
+.section::before{
+  background:
+    repeating-linear-gradient(45deg,rgba(255,51,102,.06) 0,rgba(255,51,102,.06) 3px,transparent 3px,transparent 25px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.04) 0,rgba(0,0,0,.04) 2px,transparent 2px,transparent 30px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0,rgba(0,0,0,.03) 1px,transparent 1px,transparent 50px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.02) 0,rgba(0,0,0,.02) 1px,transparent 1px,transparent 40px);
+}
+.section::after{
+  background-image:
+    repeating-linear-gradient(45deg,transparent 0,transparent 30px,rgba(255,51,102,.03) 30px,rgba(255,51,102,.03) 31px,transparent 31px,transparent 60px),
+    repeating-linear-gradient(-45deg,transparent 0,transparent 30px,rgba(0,0,0,.03) 30px,rgba(0,0,0,.03) 31px,transparent 31px,transparent 60px);
+}
+.gothic-symbol{
+  position:absolute;
+  font-size:6rem;
+  opacity:.06;
+  pointer-events:none;
+  z-index:1;
+  color:#1a1a1a;
+  font-family:serif;
+}
+.section-image{
+  width:100%;
+  max-width:500px;
+  border-radius:16px;
+  margin:22px auto;
+  box-shadow:0 20px 60px rgba(0,0,0,.12);
+  display:block;
+  object-fit:cover;
+  transition:transform .5s ease,box-shadow .5s ease;
+  position:relative;
+  z-index:2;
+}
+.section-image:hover{
+  transform:scale(1.02);
+  box-shadow:0 30px 80px rgba(0,0,0,.18);
+}
+.logo-image{
+  width:clamp(120px,25vw,250px);
+  height:auto;
+  display:block;
+  margin:10px auto;
+  filter:drop-shadow(0 0 40px rgba(0,0,0,.06));
+  animation:logoFloat 6s ease-in-out infinite;
+  border-radius:20px;
+  position:relative;
+  z-index:2;
+}
+#intro{
+  background:#f5f0eb;
+  justify-content:center;
+  min-height:100svh;
+}
+#intro .logo-image{
+  width:clamp(180px,30vw,350px);
+  animation:logoIntro 4s ease-in-out infinite;
+  border-radius:30px;
+}
+.section h2{
+  font-size:clamp(2.2rem,7vw,5rem);
+  font-weight:700;
+  letter-spacing:-1px;
+  margin-bottom:16px;
+  color:#1a1a1a;
+  position:relative;
+  z-index:2;
+  line-height:1.05;
+}
+.section p{
+  font-size:clamp(1rem,2vw,1.35rem);
+  line-height:1.7;
+  opacity:.85;
+  color:#2a2a2a;
+  max-width:750px;
+  margin:0 auto 15px;
+  position:relative;
+  z-index:2;
+}
+.section .year{
+  font-size:clamp(4.5rem,16vw,12rem);
+  font-weight:900;
+  opacity:.04;
+  color:#1a1a1a;
+  position:absolute;
+  top:10px;
+  right:30px;
+  pointer-events:none;
+  z-index:0;
+}
+#intro h1{
+  font-size:clamp(2.2rem,10vw,7rem);
+  font-weight:900;
+  letter-spacing:clamp(2px,1vw,6px);
+  text-transform:uppercase;
+  background:linear-gradient(135deg,#ff3366,#ff6b6b,#ff3366);
+  background-size:200% 200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shimmer 3s ease infinite;
+  margin-top:10px;
+  position:relative;
+  z-index:2;
+}
+#intro .sub{
+  font-size:clamp(.72rem,1.6vw,1.2rem);
+  letter-spacing:clamp(3px,2vw,10px);
+  text-transform:uppercase;
+  color:#999;
+  margin-top:-5px;
+  position:relative;
+  z-index:2;
+}
+.btn-start{
+  margin-top:26px;
+  padding:14px 34px;
+  font-size:1rem;
+  font-family:Georgia,serif;
+  background:transparent;
+  border:2px solid #1a1a1a;
+  color:#1a1a1a;
+  cursor:pointer;
+  border-radius:50px;
+  transition:all .35s ease;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  position:relative;
+  z-index:2;
+}
+.btn-start:hover{background:#1a1a1a;color:#f5f0eb}
+.quote{
+  font-style:italic;
+  color:rgba(0,0,0,.45);
+  font-size:clamp(.9rem,1.5vw,1.1rem);
+  border-left:3px solid rgba(0,0,0,.08);
+  padding-left:20px;
+  margin:18px auto;
+  max-width:650px;
+  text-align:left;
+  position:relative;
+  z-index:2;
+}
+#saturn{
+  position:fixed;
+  font-size:clamp(2rem,5vw,2.8rem);
+  z-index:9999;
+  cursor:pointer;
+  user-select:none;
+  bottom:20px;
+  left:20px;
+  transition:transform .3s ease;
+  touch-action:manipulation;
+}
+#sound-toggle{
+  position:fixed;
+  top:14px;
+  right:14px;
+  z-index:9999;
+  background:rgba(0,0,0,.03);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(0,0,0,.06);
+  border-radius:50px;
+  padding:9px 14px;
+  color:#1a1a1a;
+  font-size:.85rem;
+  cursor:pointer;
+  transition:all .35s ease;
+  font-family:Georgia,serif;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  letter-spacing:.5px;
+}
+#sound-toggle:hover{background:rgba(0,0,0,.06)}
+.glass-effect{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9998;
+  opacity:0;
+  transition:opacity .35s ease;
+  background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.02) 0,transparent 70%);
+  mix-blend-mode:overlay
+}
+.glass-effect.active{opacity:1}
+#epoch-1971 h2{color:#ff3366}
+#epoch-1981 h2{color:#c0392b}
+#epoch-1993 h2{color:#e74c8b}
+#epoch-2026 h2{color:#d4a574}
+
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-15px) rotate(3deg)}
+}
+@keyframes logoIntro{
+  0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 30px rgba(0,0,0,.04))}
+  50%{transform:scale(1.03) rotate(2deg);filter:drop-shadow(0 0 60px rgba(0,0,0,.08))}
+}
+@keyframes shimmer{
+  0%,100%{background-position:0 50%}
+  50%{background-position:100% 50%}
+}
+
+@media (max-width:600px){
+  .section{
+    padding:24px 16px;
+    min-height:100svh;
+  }
+  .content{max-width:100%}
+  .section h2{
+    font-size:clamp(1.9rem,8vw,3rem);
+    line-height:1.08;
+    margin-bottom:14px;
+  }
+  .section p{
+    font-size:1rem;
+    line-height:1.6;
+    max-width:100%;
+  }
+  .section-image{
+    max-width:100%;
+    width:100%;
+    margin:18px auto;
+    border-radius:14px;
+  }
+  #intro .logo-image{width:min(62vw,220px)}
+  .logo-image{width:min(42vw,160px)}
+  #intro h1{
+    font-size:clamp(2rem,10vw,3.4rem);
+    letter-spacing:2px;
+  }
+  #intro .sub{
+    font-size:.75rem;
+    letter-spacing:4px;
+  }
+  .btn-start{
+    padding:14px 28px;
+    font-size:.95rem;
+    letter-spacing:3px;
+  }
+  .quote{
+    font-size:.92rem;
+    padding-left:14px;
+    margin:16px auto;
+  }
+  #sound-toggle{
+    top:12px;
+    right:12px;
+    padding:8px 12px;
+    font-size:.8rem;
+  }
+  #saturn{
+    left:12px;
+    bottom:12px;
+    font-size:2rem;
+  }
+  .gothic-symbol{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="gothic-symbol" style="top:10%;left:5%;font-size:8rem;opacity:.04;transform:rotate(-15deg);">♠</div>
+<div class="gothic-symbol" style="bottom:15%;right:8%;font-size:10rem;opacity:.03;transform:rotate(20deg);">⚜</div>
+<div class="gothic-symbol" style="top:30%;right:3%;font-size:5rem;opacity:.05;transform:rotate(45deg);">✦</div>
+<div class="gothic-symbol" style="bottom:30%;left:5%;font-size:7rem;opacity:.04;transform:rotate(-10deg);">✧</div>
+
+<div id="saturn" title="Нажми 3 раза для переворота">🪐</div>
+<button id="sound-toggle">🎧 Звук выкл</button>
+<div class="glass-effect" id="glass-effect"></div>
+
+<section class="section" id="intro">
+  <div class="year">∞</div>
+  <div class="content">
+    <img src="logo.png" alt="Логотип" class="logo-image">
+    <h1>Бунт — это красиво</h1>
+    <div class="sub">Vivienne Westwood · Хроника</div>
+    <button class="btn-start" id="btn-start">Погрузиться</button>
+  </div>
+</section>
+
+<section class="section" id="epoch-1971">
+  <div class="year">1971</div>
+  <div class="content">
+    <img class="section-image" src="photo1.jpg" alt="Vivienne Westwood 1971">
+    <h2>«Секс и рок-н-ролл»</h2>
+    <p>Она открыла магазин SEX на Кингс-роуд вместе с Малькольмом Маклареном. Резиновые сапоги, порванные футболки, цепи и взгляд, который ломал все стереотипы. Лондон был в шоке.</p>
+    <div class="quote">«Одежда — это способ сказать миру, кто ты, не произнося ни слова»</div>
+  </div>
+</section>
+
+<section class="section" id="epoch-1981">
+  <div class="year">1981</div>
+  <div class="content">
+    <img class="section-image" src="photo2.jpg" alt="Vivienne Westwood 1981">
+    <h2>«Пираты и корсеты»</h2>
+    <p>Она надела корсет поверх футболки. И весь мир снял пиджаки. Тартан, асимметрия, исторические отсылки и взгляд в будущее через призму прошлого. Родился стиль «новый романтизм».</p>
+    <div class="quote">«Я не люблю моду. Я люблю стиль. Мода — это то, что носят другие»</div>
+  </div>
+</section>
+
+<section class="section" id="epoch-1993">
+  <div class="year">1993</div>
+  <div class="content">
+    <img class="section-image" src="photo3.png" alt="Vivienne Westwood 1993">
+    <h2>«Голые подиумы»</h2>
+    <p>Она вывела моделей в грязных колготках, туфлях на платформе и с небрежно нанесённым макияжем. Это был панк-шик. Высокая мода встала на уши. Весь мир заговорил о Vivienne.</p>
+    <div class="quote">«Покупайте меньше, выбирайте лучше и делайте это сами»</div>
+  </div>
+</section>
+
+<section class="section" id="epoch-2026">
+  <div class="year">∞</div>
+  <div class="content">
+    <img class="section-image" src="photo4.jpg" alt="Vivienne Westwood">
+    <h2>«Вечность»</h2>
+    <p>Vivienne Westwood ушла 29 декабря 2022 года, но бунт остался. В каждой дырке на джинсах, в каждой неловкой улыбке и в каждой вашей смелости быть собой. Её идеи живут в каждом, кто осмеливается быть другим.</p>
+    <div class="quote">«Самая важная вещь, которую вы можете сделать, — это осознать, что вы можете изменить мир»</div>
+  </div>
+</section>
+
+<audio id="bg-music" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const saturn=document.getElementById('saturn');
+let saturnAngle=0;
+let saturnClicks=0;
+let saturnTimer=null;
+let flipped=false;
+
+(function flySaturn(){
+  const x=Math.sin(saturnAngle)*35;
+  const y=Math.cos(saturnAngle*0.7)*25;
+  saturn.style.transform='translate(' + x + 'px, ' + y + 'px)';
+  saturnAngle+=0.008;
+  requestAnimationFrame(flySaturn);
+})();
+
+saturn.addEventListener('click', function(e){
+  const emojis=['💥','👠','🪐','⚡','💋','🔥','👑','♠️','🧷','🖤'];
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span');
+    s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.position='fixed';
+    s.style.left=(e.clientX+(Math.random()-.5)*260)+'px';
+    s.style.top=(e.clientY+(Math.random()-.5)*260)+'px';
+    s.style.fontSize=(Math.random()*30+18)+'px';
+    s.style.pointerEvents='none';
+    s.style.zIndex='10000';
+    s.style.transition='all 1.6s ease-out';
+    s.style.opacity='1';
+    document.body.appendChild(s);
+    requestAnimationFrame(function(){
+      s.style.transform='translateY(' + (Math.random()*-320-120) + 'px) scale(0) rotate(' + (Math.random()*180) + 'deg)';
+      s.style.opacity='0';
+    });
+    setTimeout(function(){ s.remove(); }, 1800);
+  }
+
+  saturnClicks++;
+  clearTimeout(saturnTimer);
+  saturnTimer=setTimeout(function(){ saturnClicks=0; }, 500);
+
+  if(saturnClicks===3){
+    flipped=!flipped;
+    document.body.classList.toggle('upside-down', flipped);
+    saturnClicks=0;
+  }
+});
+
+const audio=document.getElementById('bg-music');
+const soundBtn=document.getElementById('sound-toggle');
+let isMusicPlaying=false;
+audio.volume=.4;
+
+soundBtn.addEventListener('click', function(){
+  if(isMusicPlaying){
+    audio.pause();
+    this.textContent='🎧 Звук выкл';
+    isMusicPlaying=false;
+  }else{
+    audio.play().catch(function(){});
+    this.textContent='🎧 Звук вкл';
+    isMusicPlaying=true;
+  }
+});
+
+document.addEventListener('click', function initMusic(){
+  if(!isMusicPlaying){
+    audio.play().catch(function(){});
+    soundBtn.textContent='🎧 Звук вкл';
+    isMusicPlaying=true;
+  }
+}, { once:true });
+
+const sections=document.querySelectorAll('.section');
+let currentVisible='intro';
+
+function getVisibleSection(){
+  let visible='intro';
+  sections.forEach(function(section){
+    const rect=section.getBoundingClientRect();
+    const mid=rect.top + rect.height / 2;
+    if(mid > 0 && mid < window.innerHeight) visible=section.id || 'intro';
+  });
+  return visible;
+}
+
+function checkScroll(){
+  const visible=getVisibleSection();
+  if(visible!==currentVisible){
+    currentVisible=visible;
+    const glass=document.getElementById('glass-effect');
+    glass.classList.add('active');
+    setTimeout(function(){ glass.classList.remove('active'); }, 300);
+  }
+}
+
+window.addEventListener('scroll', checkScroll, { passive:true });
+window.addEventListener('load', checkScroll);
+
+document.getElementById('btn-start').addEventListener('click', function(){
+  document.getElementById('epoch-1971').scrollIntoView({ behavior:'smooth' });
+});
+</script>
+</body>
+</html>
